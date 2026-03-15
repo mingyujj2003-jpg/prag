@@ -30,16 +30,41 @@ Uses `chrome.debugger` API to access Chrome DevTools Protocol (CDP). Intercepts 
 
 ### Suppress Debugger Banner
 
-The `chrome.debugger` API shows a yellow "debugging" banner. To suppress it, launch Chrome with:
+The `chrome.debugger` API normally shows a yellow "**\<Extension\> started debugging this browser**" banner at the top of every tab. This is a Chrome security feature — but for internal dev tooling it's just noise.
+
+**Option 1: Use the launch script (easiest)**
+
+```bash
+./launch-chrome.sh
+# Launches Chrome with banner suppressed + extension auto-loaded
+# Add --debug for remote debugging port (9222)
+```
+
+**Option 2: Manual flag**
 
 ```bash
 # macOS
 /Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome \
   --silent-debugger-extension-api
 
-# Or create an alias
-alias chrome-dev='open -a "Google Chrome" --args --silent-debugger-extension-api'
+# With extension auto-loaded
+/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome \
+  --silent-debugger-extension-api \
+  --load-extension=/path/to/http-interceptor \
+  --disable-extensions-except=/path/to/http-interceptor
 ```
+
+**Option 3: Shell alias**
+
+Add to `~/.zshrc` or `~/.bashrc`:
+
+```bash
+alias chrome-dev='/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --silent-debugger-extension-api'
+```
+
+**Note:** `--silent-debugger-extension-api` requires launching Chrome from the command line. If Chrome is already running, quit it first — the flag only takes effect on launch.
+
+**Note:** This flag suppresses the banner for **all** extensions using `chrome.debugger`. It does not affect security in any other way — DevTools and CDP still function identically.
 
 ## Usage
 
