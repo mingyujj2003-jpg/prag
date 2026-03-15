@@ -1,0 +1,27 @@
+{
+  "name": "http-interceptor",
+  "version": "1.0.0",
+  "description": "Chrome extension for intercepting and modifying HTTP responses. A lightweight, self-hosted alternative to Requestly for development and testing.",
+  "main": "background.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1645labs/http-interceptor.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/1645labs/http-interceptor/issues"
+  },
+  "homepage": "https://github.com/1645labs/http-interceptor#readme",
+  "devDependencies": {
+    "ws": "^8.19.0"
+  }
+}
